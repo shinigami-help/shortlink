@@ -18,6 +18,8 @@
       --success-soft: #dcfce7;
       --warning: #b45309;
       --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
       --code-bg: #0f172a;
       --code-text: #f8fafc;
     }
@@ -37,12 +39,17 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
     header {
-      margin-bottom: 2rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
     }
 
     header h1 {
@@ -57,6 +64,38 @@
       margin-top: 0.25rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-chip.connected {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -64,6 +103,11 @@
       padding: 1.5rem;
       margin-bottom: 1.5rem;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-settings {
+      border-color: #cbd5e1;
+      background: #fcfdff;
     }
 
     .card-header {
@@ -96,12 +140,20 @@
       margin-bottom: 1rem;
     }
 
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.8fr;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
     .field-full {
       grid-column: 1 / -1;
     }
 
-    @media (max-width: 600px) {
-      .form-grid {
+    @media (max-width: 640px) {
+      .form-grid,
+      .form-grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -121,6 +173,7 @@
     input[type="text"],
     input[type="url"],
     input[type="date"],
+    input[type="password"],
     input[type="search"] {
       width: 100%;
       padding: 0.65rem 0.85rem;
@@ -167,13 +220,33 @@
       white-space: nowrap;
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
     }
 
     .btn-outline {
@@ -182,8 +255,18 @@
       border-color: var(--border);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       background: #f1f5f9;
+    }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-soft);
     }
 
     .btn-copied {
@@ -192,12 +275,52 @@
       border-color: var(--success) !important;
     }
 
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .alert-box {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+
     .snippet-wrapper {
       background: var(--code-bg);
       color: var(--code-text);
       border-radius: 12px;
       padding: 1rem;
-      margin-top: 0.75rem;
+      margin-top: 1rem;
     }
 
     .snippet-top {
@@ -250,7 +373,7 @@
       border-color: #fde68a;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .link-item {
         flex-direction: column;
         align-items: stretch;
@@ -306,12 +429,12 @@
 
     .link-actions {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-shrink: 0;
       flex-wrap: wrap;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .link-actions .btn {
         flex: 1;
       }
@@ -322,6 +445,10 @@
       color: var(--muted);
       padding: 2rem 1rem;
       font-size: 0.925rem;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* Modal QR Code */
@@ -440,14 +567,77 @@
 <body>
   <div class="container">
     <header>
-      <h1>Short Link</h1>
-      <p>Pemendek tautan statis berbasis GitHub Pages dengan QR Code instan.</p>
+      <div>
+        <h1>Short Link</h1>
+        <p>Pemendek tautan statis berbasis GitHub Pages dengan QR Code & Simpan Otomatis.</p>
+      </div>
+      <div class="header-actions">
+        <span id="gh-status-chip" class="status-chip">
+          <span class="status-dot"></span>
+          <span id="gh-status-text">Mode Manual</span>
+        </span>
+        <button type="button" id="toggle-settings-btn" class="btn btn-outline btn-sm">
+          Pengaturan GitHub
+        </button>
+      </div>
     </header>
 
-    <!-- Generator Snippet untuk links.js -->
-    <section class="card">
+    <!-- Panel Pengaturan GitHub API (Token disimpan hanya di localStorage) -->
+    <section id="settings-panel" class="card card-settings hidden">
       <div class="card-header">
-        <h2 class="card-title">Generator Kode <code>links.js</code></h2>
+        <h2 class="card-title">Pengaturan Simpan Otomatis (GitHub API)</h2>
+        <button type="button" id="close-settings-btn" class="btn btn-outline btn-sm">Tutup</button>
+      </div>
+
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="gh-owner-input">Username / Owner</label>
+          <input type="text" id="gh-owner-input" placeholder="shinigami-help" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="gh-repo-input">Nama Repositori</label>
+          <input type="text" id="gh-repo-input" placeholder="shortlink" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="gh-branch-input">Branch</label>
+          <input type="text" id="gh-branch-input" placeholder="main" value="main" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="gh-token-input">GitHub Personal Access Token (Fine-grained)</label>
+        <input
+          type="password"
+          id="gh-token-input"
+          placeholder="github_pat_xxxxxxxxxxxxxxxxxxxx"
+          autocomplete="new-password"
+        />
+        <div class="hint">
+          Token disimpan secara lokal di <code>localStorage</code> browser ini saja dan tidak pernah dikirim ke server lain selain <code>api.github.com</code>.
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="save-gh-settings-btn" class="btn btn-primary">
+            Simpan & Hubungkan
+          </button>
+          <button type="button" id="clear-gh-settings-btn" class="btn btn-danger-outline">
+            Hapus Token
+          </button>
+        </div>
+      </div>
+
+      <div id="settings-alert" class="alert-box"></div>
+    </section>
+
+    <!-- Form Tambah / Edit Short Link -->
+    <section class="card" id="editor-card">
+      <div class="card-header">
+        <h2 class="card-title" id="form-title">Tambah / Generator Short Link</h2>
+        <button type="button" id="reset-form-btn" class="btn btn-outline btn-sm hidden">
+          Batal Edit
+        </button>
       </div>
 
       <div class="form-grid">
@@ -468,7 +658,7 @@
             <input
               type="text"
               id="slug-input"
-              placeholder="promo-spesial"
+              placeholder="kamenrider"
               autocomplete="off"
             />
             <button type="button" id="random-btn" class="btn btn-outline" title="Buat slug acak">
@@ -490,10 +680,23 @@
         </div>
       </div>
 
+      <!-- Tombol Simpan Otomatis via GitHub API -->
+      <div class="action-bar">
+        <button type="button" id="publish-gh-btn" class="btn btn-success">
+          Simpan Langsung ke GitHub
+        </button>
+        <span id="publish-hint" class="hint" style="margin-top: 0;">
+          Atur token GitHub sekali untuk mengaktifkan simpan otomatis.
+        </span>
+      </div>
+
+      <div id="publish-alert" class="alert-box"></div>
+
+      <!-- Kotak Kode Cadangan (Manual) -->
       <div class="snippet-wrapper">
         <div class="snippet-top">
-          <span class="snippet-label">Tempel kode ini ke dalam file links.js</span>
-          <button type="button" id="copy-code-btn" class="btn btn-primary">Salin Kode</button>
+          <span class="snippet-label">Pratinjau Kode links.js (Cadangan Manual)</span>
+          <button type="button" id="copy-code-btn" class="btn btn-primary btn-sm">Salin Kode</button>
         </div>
         <pre id="code-output">"slug-anda": "https://contoh.com",</pre>
       </div>
@@ -503,7 +706,12 @@
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">Daftar Short Link</h2>
-        <span id="link-count" class="badge">0 Link</span>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <button type="button" id="sync-gh-btn" class="btn btn-outline btn-sm hidden" title="Muat ulang data terbaru langsung dari repositori GitHub">
+            Sinkronkan
+          </button>
+          <span id="link-count" class="badge">0 Link</span>
+        </div>
       </div>
 
       <div class="search-box">
@@ -523,7 +731,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="qr-modal-title" class="modal-title">QR Code Tautan</h3>
-        <button type="button" id="close-qr-btn" class="close-icon-btn" aria-label="Tutup">&times;</button>
+        <button type="button" id="close-qr-btn" class="close-icon-btn" aria-label="Tutup">×</button>
       </div>
 
       <div class="qr-frame">
@@ -540,25 +748,48 @@
     </div>
   </div>
 
-  <!-- Pustaka QR Code Client-Side -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="links.js"></script>
   <script>
     (function () {
-      var linksData = typeof SHORT_LINKS !== "undefined" ? SHORT_LINKS : {};
+      var STORAGE_KEY = "shortlink_gh_api_config_v1";
+      var linksData = typeof SHORT_LINKS !== "undefined" ? Object.assign({}, SHORT_LINKS) : {};
 
       var baseUrl = (window.location.origin + window.location.pathname)
         .replace(/\/index\.html$/i, "/")
         .replace(/\/?$/, "/");
 
+      // Elemen Header & Pengaturan GitHub
+      var ghStatusChip = document.getElementById("gh-status-chip");
+      var ghStatusText = document.getElementById("gh-status-text");
+      var toggleSettingsBtn = document.getElementById("toggle-settings-btn");
+      var closeSettingsBtn = document.getElementById("close-settings-btn");
+      var settingsPanel = document.getElementById("settings-panel");
+      var ghOwnerInput = document.getElementById("gh-owner-input");
+      var ghRepoInput = document.getElementById("gh-repo-input");
+      var ghBranchInput = document.getElementById("gh-branch-input");
+      var ghTokenInput = document.getElementById("gh-token-input");
+      var saveGhSettingsBtn = document.getElementById("save-gh-settings-btn");
+      var clearGhSettingsBtn = document.getElementById("clear-gh-settings-btn");
+      var settingsAlert = document.getElementById("settings-alert");
+
+      // Elemen Form Utama
+      var formTitle = document.getElementById("form-title");
+      var resetFormBtn = document.getElementById("reset-form-btn");
       var destInput = document.getElementById("dest-input");
       var slugInput = document.getElementById("slug-input");
       var expiryInput = document.getElementById("expiry-input");
       var clearExpiryBtn = document.getElementById("clear-expiry-btn");
       var randomBtn = document.getElementById("random-btn");
       var slugPreview = document.getElementById("slug-preview");
+      var publishGhBtn = document.getElementById("publish-gh-btn");
+      var publishHint = document.getElementById("publish-hint");
+      var publishAlert = document.getElementById("publish-alert");
       var codeOutput = document.getElementById("code-output");
       var copyCodeBtn = document.getElementById("copy-code-btn");
+
+      // Elemen Daftar & Sync
+      var syncGhBtn = document.getElementById("sync-gh-btn");
       var searchInput = document.getElementById("search-input");
       var linkListEl = document.getElementById("link-list");
       var linkCountEl = document.getElementById("link-count");
@@ -573,6 +804,204 @@
       var downloadQrBtn = document.getElementById("download-qr-btn");
       var activeQrSlug = "";
 
+      function detectDefaultRepoInfo() {
+        var host = window.location.hostname;
+        var segments = window.location.pathname.split("/").filter(Boolean);
+        var owner = "";
+        var repo = "";
+
+        if (host.endsWith(".github.io")) {
+          owner = host.split(".")[0];
+          if (segments.length >= 1 && segments[0].toLowerCase() !== "index.html") {
+            repo = segments[0];
+          } else {
+            repo = host;
+          }
+        }
+        return { owner: owner, repo: repo, branch: "main" };
+      }
+
+      function loadGhConfig() {
+        var defaults = detectDefaultRepoInfo();
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({ token: "" }, defaults);
+          var parsed = JSON.parse(raw);
+          return {
+            owner: parsed.owner || defaults.owner,
+            repo: parsed.repo || defaults.repo,
+            branch: parsed.branch || "main",
+            token: parsed.token || ""
+          };
+        } catch (e) {
+          return Object.assign({ token: "" }, defaults);
+        }
+      }
+
+      function saveGhConfig(cfg) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      }
+
+      function isGhConfigured(cfg) {
+        return Boolean(cfg && cfg.owner && cfg.repo && cfg.token);
+      }
+
+      function showAlert(el, type, message) {
+        el.className = "alert-box show alert-" + type;
+        el.textContent = message;
+      }
+
+      function hideAlert(el) {
+        el.className = "alert-box";
+        el.textContent = "";
+      }
+
+      function updateGhStatusUI() {
+        var cfg = loadGhConfig();
+        ghOwnerInput.value = cfg.owner;
+        ghRepoInput.value = cfg.repo;
+        ghBranchInput.value = cfg.branch || "main";
+        ghTokenInput.value = cfg.token;
+
+        if (isGhConfigured(cfg)) {
+          ghStatusChip.classList.add("connected");
+          ghStatusText.textContent = "GitHub API Aktif";
+          publishHint.textContent = "Target: " + cfg.owner + "/" + cfg.repo + " (" + cfg.branch + ")";
+          syncGhBtn.classList.remove("hidden");
+        } else {
+          ghStatusChip.classList.remove("connected");
+          ghStatusText.textContent = "Mode Manual";
+          publishHint.textContent = "Klik 'Pengaturan GitHub' di kanan atas untuk mengaktifkan simpan otomatis.";
+          syncGhBtn.classList.add("hidden");
+        }
+      }
+
+      // Helper UTF-8 <-> Base64 untuk GitHub Contents API
+      function utf8ToBase64(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = Array.from(bytes, function (b) { return String.fromCharCode(b); }).join("");
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(base64) {
+        var clean = String(base64).replace(/\s+/g, "");
+        var bin = atob(clean);
+        var bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+        return new TextDecoder().decode(bytes);
+      }
+
+      function parseLinksJsSource(source) {
+        try {
+          var fn = new Function(source + "\n; return typeof SHORT_LINKS !== 'undefined' ? SHORT_LINKS : null;");
+          var obj = fn();
+          if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+            return obj;
+          }
+        } catch (err) {
+          console.error("Error parsing links.js:", err);
+        }
+        return null;
+      }
+
+      function serializeLinksJs(obj) {
+        var keys = Object.keys(obj);
+        var entries = keys.map(function (key) {
+          var item = obj[key];
+          if (typeof item === "object" && item !== null && item.url) {
+            if (item.expires) {
+              return (
+                "  " + JSON.stringify(key) + ": {\n" +
+                "    url: " + JSON.stringify(item.url) + ",\n" +
+                "    expires: " + JSON.stringify(item.expires) + "\n" +
+                "  }"
+              );
+            }
+            return "  " + JSON.stringify(key) + ": " + JSON.stringify(item.url);
+          }
+          return "  " + JSON.stringify(key) + ": " + JSON.stringify(String(item));
+        });
+
+        return (
+          "// Daftar mapping custom slug dan URL tujuan.\n" +
+          "// 1. Tautan permanen : \"slug\": \"https://url-tujuan.com\",\n" +
+          "// 2. Tautan berbatas : \"slug\": { url: \"https://url-tujuan.com\", expires: \"YYYY-MM-DD\" },\n" +
+          "const SHORT_LINKS = {\n" +
+          entries.join(",\n") +
+          "\n};\n"
+        );
+      }
+
+      async function fetchLinksFileFromGitHub(cfg) {
+        var apiUrl =
+          "https://api.github.com/repos/" +
+          encodeURIComponent(cfg.owner) + "/" +
+          encodeURIComponent(cfg.repo) +
+          "/contents/links.js?ref=" +
+          encodeURIComponent(cfg.branch || "main") +
+          "&t=" + Date.now();
+
+        var res = await fetch(apiUrl, {
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (res.status === 404) {
+          return { sha: null, links: {} };
+        }
+
+        if (!res.ok) {
+          var errData = await res.json().catch(function () { return {}; });
+          throw new Error(errData.message || "Gagal terhubung ke GitHub API (HTTP " + res.status + ")");
+        }
+
+        var data = await res.json();
+        var decoded = base64ToUtf8(data.content || "");
+        var parsedLinks = parseLinksJsSource(decoded);
+
+        if (parsedLinks === null) {
+          throw new Error("Format file links.js di GitHub tidak valid sehingga proses dibatalkan demi keamanan.");
+        }
+
+        return { sha: data.sha, links: parsedLinks };
+      }
+
+      async function commitLinksFileToGitHub(cfg, updatedLinks, sha, commitMessage) {
+        var apiUrl =
+          "https://api.github.com/repos/" +
+          encodeURIComponent(cfg.owner) + "/" +
+          encodeURIComponent(cfg.repo) +
+          "/contents/links.js";
+
+        var newContent = serializeLinksJs(updatedLinks);
+        var payload = {
+          message: commitMessage,
+          content: utf8ToBase64(newContent),
+          branch: cfg.branch || "main"
+        };
+        if (sha) {
+          payload.sha = sha;
+        }
+
+        var res = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          var errData = await res.json().catch(function () { return {}; });
+          throw new Error(errData.message || "Gagal menyimpan ke GitHub (HTTP " + res.status + ")");
+        }
+
+        return res.json();
+      }
+
       function sanitizeSlug(raw) {
         return raw
           .toLowerCase()
@@ -585,7 +1014,7 @@
 
       function normalizeUrl(raw) {
         var trimmed = raw.trim();
-        if (!trimmed) return "https://contoh.com";
+        if (!trimmed) return "";
         if (!/^https?:\/\//i.test(trimmed)) {
           return "https://" + trimmed;
         }
@@ -711,7 +1140,7 @@
         }
 
         var slugForCode = cleanSlug || "slug-anda";
-        var urlForCode = normalizeUrl(destInput.value);
+        var urlForCode = normalizeUrl(destInput.value) || "https://contoh.com";
         var expiryVal = expiryInput.value.trim();
 
         if (expiryVal) {
@@ -731,7 +1160,7 @@
           var exists = Object.prototype.hasOwnProperty.call(linksData, cleanSlug);
           if (exists) {
             slugPreview.textContent =
-              "Peringatan: Slug '" + cleanSlug + "' sudah ada dan akan ditimpa.";
+              "Catatan: Slug '" + cleanSlug + "' sudah ada dan akan diperbarui.";
             slugPreview.classList.add("warn");
           } else {
             slugPreview.textContent = "Hasil: " + baseUrl + cleanSlug;
@@ -743,8 +1172,68 @@
         }
       }
 
+      function startEditingLink(slug) {
+        var raw = linksData[slug];
+        if (!raw) return;
+
+        var url = typeof raw === "string" ? raw : (raw.url || "");
+        var expires = typeof raw === "object" && raw !== null ? (raw.expires || "") : "";
+
+        destInput.value = url;
+        slugInput.value = slug;
+        expiryInput.value = /^\d{4}-\d{2}-\d{2}$/.test(String(expires)) ? expires : "";
+
+        formTitle.textContent = "Edit Short Link: /" + slug;
+        resetFormBtn.classList.remove("hidden");
+        hideAlert(publishAlert);
+        updateGenerator();
+
+        document.getElementById("editor-card").scrollIntoView({ behavior: "smooth" });
+        destInput.focus();
+      }
+
+      function resetEditorForm() {
+        destInput.value = "";
+        slugInput.value = "";
+        expiryInput.value = "";
+        formTitle.textContent = "Tambah / Generator Short Link";
+        resetFormBtn.classList.add("hidden");
+        updateGenerator();
+      }
+
+      async function handleDeleteLink(slug) {
+        var cfg = loadGhConfig();
+        if (!isGhConfigured(cfg)) {
+          settingsPanel.classList.remove("hidden");
+          showAlert(settingsAlert, "info", "Masukkan token GitHub terlebih dahulu untuk menghapus tautan secara otomatis.");
+          return;
+        }
+
+        if (!confirm("Hapus short link '/" + slug + "' dari links.js di GitHub?")) {
+          return;
+        }
+
+        try {
+          showAlert(publishAlert, "info", "Menghapus '/" + slug + "' dari GitHub...");
+          var remote = await fetchLinksFileFromGitHub(cfg);
+          var updated = Object.assign({}, remote.links);
+          delete updated[slug];
+
+          await commitLinksFileToGitHub(cfg, updated, remote.sha, "Delete short link: " + slug);
+          linksData = updated;
+          renderLinks(searchInput.value);
+          updateGenerator();
+          showAlert(publishAlert, "success", "Tautan '/" + slug + "' berhasil dihapus dari GitHub.");
+        } catch (err) {
+          showAlert(publishAlert, "error", "Gagal menghapus: " + err.message);
+        }
+      }
+
       function renderLinks(filterText) {
+        var cfg = loadGhConfig();
+        var canWrite = isGhConfigured(cfg);
         var query = (filterText || "").toLowerCase().trim();
+
         var entries = Object.keys(linksData).map(function (slug) {
           var raw = linksData[slug];
           var url = typeof raw === "string" ? raw : (raw && raw.url) || "";
@@ -825,7 +1314,7 @@
 
           var qrBtn = document.createElement("button");
           qrBtn.type = "button";
-          qrBtn.className = "btn btn-outline";
+          qrBtn.className = "btn btn-outline btn-sm";
           qrBtn.textContent = "QR Code";
           qrBtn.addEventListener("click", function () {
             openQrModal(item.slug, fullShortUrl);
@@ -834,16 +1323,36 @@
 
           var copyBtn = document.createElement("button");
           copyBtn.type = "button";
-          copyBtn.className = "btn btn-outline";
-          copyBtn.textContent = "Salin Link";
+          copyBtn.className = "btn btn-outline btn-sm";
+          copyBtn.textContent = "Salin";
           copyBtn.addEventListener("click", function () {
-            copyText(fullShortUrl, copyBtn, "Salin Link");
+            copyText(fullShortUrl, copyBtn, "Salin");
           });
           actions.appendChild(copyBtn);
 
+          if (canWrite) {
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "btn btn-outline btn-sm";
+            editBtn.textContent = "Edit";
+            editBtn.addEventListener("click", function () {
+              startEditingLink(item.slug);
+            });
+            actions.appendChild(editBtn);
+
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-danger-outline btn-sm";
+            delBtn.textContent = "Hapus";
+            delBtn.addEventListener("click", function () {
+              handleDeleteLink(item.slug);
+            });
+            actions.appendChild(delBtn);
+          }
+
           if (isSafeUrl(item.url)) {
             var openAnchor = document.createElement("a");
-            openAnchor.className = "btn btn-primary";
+            openAnchor.className = "btn btn-primary btn-sm";
             openAnchor.href = item.url.trim();
             openAnchor.target = "_blank";
             openAnchor.rel = "noopener noreferrer";
@@ -857,6 +1366,145 @@
         });
       }
 
+      // Event Listeners Pengaturan GitHub
+      toggleSettingsBtn.addEventListener("click", function () {
+        settingsPanel.classList.toggle("hidden");
+        hideAlert(settingsAlert);
+      });
+
+      closeSettingsBtn.addEventListener("click", function () {
+        settingsPanel.classList.add("hidden");
+      });
+
+      saveGhSettingsBtn.addEventListener("click", async function () {
+        var cfg = {
+          owner: ghOwnerInput.value.trim(),
+          repo: ghRepoInput.value.trim(),
+          branch: ghBranchInput.value.trim() || "main",
+          token: ghTokenInput.value.trim()
+        };
+
+        if (!cfg.owner || !cfg.repo || !cfg.token) {
+          showAlert(settingsAlert, "error", "Harap isi Username/Owner, Nama Repositori, dan Token GitHub.");
+          return;
+        }
+
+        saveGhSettingsBtn.disabled = true;
+        saveGhSettingsBtn.textContent = "Menguji Koneksi...";
+
+        try {
+          var remote = await fetchLinksFileFromGitHub(cfg);
+          saveGhConfig(cfg);
+          linksData = remote.links;
+          updateGhStatusUI();
+          renderLinks(searchInput.value);
+          updateGenerator();
+          showAlert(settingsAlert, "success", "Berhasil terhubung ke " + cfg.owner + "/" + cfg.repo + "! Token disimpan di browser ini.");
+        } catch (err) {
+          showAlert(settingsAlert, "error", "Koneksi gagal: " + err.message);
+        } finally {
+          saveGhSettingsBtn.disabled = false;
+          saveGhSettingsBtn.textContent = "Simpan & Hubungkan";
+        }
+      });
+
+      clearGhSettingsBtn.addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_KEY);
+        updateGhStatusUI();
+        renderLinks(searchInput.value);
+        showAlert(settingsAlert, "info", "Token GitHub telah dihapus dari browser ini.");
+      });
+
+      // Event Listener Simpan Langsung ke GitHub
+      publishGhBtn.addEventListener("click", async function () {
+        var cfg = loadGhConfig();
+        if (!isGhConfigured(cfg)) {
+          settingsPanel.classList.remove("hidden");
+          showAlert(settingsAlert, "info", "Isi pengaturan token GitHub di bawah ini sekali saja untuk mengaktifkan Simpan Otomatis.");
+          ghTokenInput.focus();
+          return;
+        }
+
+        var rawDest = destInput.value.trim();
+        var cleanSlug = sanitizeSlug(slugInput.value);
+        var expiryVal = expiryInput.value.trim();
+
+        if (!rawDest) {
+          showAlert(publishAlert, "error", "URL Tujuan wajib diisi.");
+          destInput.focus();
+          return;
+        }
+
+        var normalizedDest = normalizeUrl(rawDest);
+        if (!isSafeUrl(normalizedDest)) {
+          showAlert(publishAlert, "error", "URL Tujuan harus diawali dengan http:// atau https://.");
+          destInput.focus();
+          return;
+        }
+
+        if (!cleanSlug) {
+          showAlert(publishAlert, "error", "Custom Slug wajib diisi.");
+          slugInput.focus();
+          return;
+        }
+
+        publishGhBtn.disabled = true;
+        publishGhBtn.textContent = "Menyimpan ke GitHub...";
+        hideAlert(publishAlert);
+
+        try {
+          var remote = await fetchLinksFileFromGitHub(cfg);
+          var updated = Object.assign({}, remote.links);
+          var isUpdate = Object.prototype.hasOwnProperty.call(updated, cleanSlug);
+
+          if (expiryVal) {
+            updated[cleanSlug] = { url: normalizedDest, expires: expiryVal };
+          } else {
+            updated[cleanSlug] = normalizedDest;
+          }
+
+          var commitMsg = (isUpdate ? "Update" : "Add") + " short link: " + cleanSlug;
+          await commitLinksFileToGitHub(cfg, updated, remote.sha, commitMsg);
+
+          linksData = updated;
+          renderLinks(searchInput.value);
+          resetEditorForm();
+
+          var finalUrl = baseUrl + cleanSlug;
+          showAlert(
+            publishAlert,
+            "success",
+            "Tersimpan! Short link " + finalUrl + " sudah di-commit ke GitHub (aktif dalam ±30–60 detik)."
+          );
+        } catch (err) {
+          showAlert(publishAlert, "error", "Gagal menyimpan: " + err.message);
+        } finally {
+          publishGhBtn.disabled = false;
+          publishGhBtn.textContent = "Simpan Langsung ke GitHub";
+        }
+      });
+
+      syncGhBtn.addEventListener("click", async function () {
+        var cfg = loadGhConfig();
+        if (!isGhConfigured(cfg)) return;
+
+        syncGhBtn.disabled = true;
+        syncGhBtn.textContent = "Menyinkronkan...";
+        try {
+          var remote = await fetchLinksFileFromGitHub(cfg);
+          linksData = remote.links;
+          renderLinks(searchInput.value);
+          updateGenerator();
+          showAlert(publishAlert, "success", "Daftar tautan berhasil disinkronkan dengan repositori GitHub.");
+        } catch (err) {
+          showAlert(publishAlert, "error", "Gagal sinkronisasi: " + err.message);
+        } finally {
+          syncGhBtn.disabled = false;
+          syncGhBtn.textContent = "Sinkronkan";
+        }
+      });
+
+      // Event Listeners Form & Generator
       destInput.addEventListener("input", updateGenerator);
       slugInput.addEventListener("input", updateGenerator);
       expiryInput.addEventListener("input", updateGenerator);
@@ -864,6 +1512,11 @@
       clearExpiryBtn.addEventListener("click", function () {
         expiryInput.value = "";
         updateGenerator();
+      });
+
+      resetFormBtn.addEventListener("click", function () {
+        resetEditorForm();
+        hideAlert(publishAlert);
       });
 
       randomBtn.addEventListener("click", function () {
@@ -884,6 +1537,7 @@
         renderLinks(searchInput.value);
       });
 
+      // Event Listeners QR Modal
       downloadQrBtn.addEventListener("click", function () {
         var fileName = "qr-" + (activeQrSlug || "link").replace(/[^a-z0-9\-_]/gi, "-") + ".png";
         var link = document.createElement("a");
@@ -917,8 +1571,22 @@
         }
       });
 
+      // Inisialisasi Awal
+      updateGhStatusUI();
       updateGenerator();
       renderLinks("");
+
+      // Jika token sudah tersimpan, ambil versi terbaru dari GitHub API agar bebas cache CDN
+      var initialCfg = loadGhConfig();
+      if (isGhConfigured(initialCfg)) {
+        fetchLinksFileFromGitHub(initialCfg)
+          .then(function (remote) {
+            linksData = remote.links;
+            renderLinks(searchInput.value);
+            updateGenerator();
+          })
+          .catch(function () {});
+      }
     })();
   </script>
 </body>
