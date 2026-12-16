@@ -37,7 +37,7 @@
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -156,7 +156,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.6rem 1rem;
+      padding: 0.6rem 0.95rem;
       border-radius: 10px;
       font-size: 0.875rem;
       font-weight: 600;
@@ -250,7 +250,7 @@
       border-color: #fde68a;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .link-item {
         flex-direction: column;
         align-items: stretch;
@@ -308,9 +308,10 @@
       display: flex;
       gap: 0.5rem;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .link-actions .btn {
         flex: 1;
       }
@@ -322,13 +323,125 @@
       padding: 2rem 1rem;
       font-size: 0.925rem;
     }
+
+    /* Modal QR Code */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      animation: popIn 0.15s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .close-icon-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+      border-radius: 8px;
+    }
+
+    .close-icon-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .qr-frame canvas {
+      width: 220px;
+      height: 220px;
+      display: block;
+    }
+
+    .qr-url-label {
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--primary);
+      word-break: break-all;
+      margin-bottom: 1.15rem;
+      padding: 0.45rem 0.65rem;
+      background: var(--primary-soft);
+      border-radius: 8px;
+    }
+
+    .qr-error {
+      font-size: 0.85rem;
+      color: var(--warning);
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Short Link</h1>
-      <p>Pemendek tautan statis berbasis GitHub Pages dengan dukungan batas waktu.</p>
+      <p>Pemendek tautan statis berbasis GitHub Pages dengan QR Code instan.</p>
     </header>
 
     <!-- Generator Snippet untuk links.js -->
@@ -405,6 +518,30 @@
     </section>
   </div>
 
+  <!-- Modal Pratinjau & Unduh QR Code -->
+  <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="qr-modal-title" class="modal-title">QR Code Tautan</h3>
+        <button type="button" id="close-qr-btn" class="close-icon-btn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="qr-frame">
+        <canvas id="qr-canvas"></canvas>
+      </div>
+
+      <div id="qr-error" class="qr-error"></div>
+      <div id="qr-url-text" class="qr-url-label"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="copy-qr-img-btn" class="btn btn-outline">Salin Gambar</button>
+        <button type="button" id="download-qr-btn" class="btn btn-primary">Unduh PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pustaka QR Code Client-Side -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="links.js"></script>
   <script>
     (function () {
@@ -425,6 +562,16 @@
       var searchInput = document.getElementById("search-input");
       var linkListEl = document.getElementById("link-list");
       var linkCountEl = document.getElementById("link-count");
+
+      // Elemen Modal QR
+      var qrModal = document.getElementById("qr-modal");
+      var closeQrBtn = document.getElementById("close-qr-btn");
+      var qrCanvas = document.getElementById("qr-canvas");
+      var qrUrlText = document.getElementById("qr-url-text");
+      var qrError = document.getElementById("qr-error");
+      var copyQrImgBtn = document.getElementById("copy-qr-img-btn");
+      var downloadQrBtn = document.getElementById("download-qr-btn");
+      var activeQrSlug = "";
 
       function sanitizeSlug(raw) {
         return raw
@@ -465,18 +612,20 @@
         return isNaN(parsed.getTime()) ? null : parsed;
       }
 
-      function copyText(text, buttonEl, defaultLabel) {
-        function onSuccess() {
-          buttonEl.textContent = "Tersalin!";
-          buttonEl.classList.add("btn-copied");
-          setTimeout(function () {
-            buttonEl.textContent = defaultLabel;
-            buttonEl.classList.remove("btn-copied");
-          }, 1600);
-        }
+      function flashButton(buttonEl, tempLabel, defaultLabel) {
+        buttonEl.textContent = tempLabel;
+        buttonEl.classList.add("btn-copied");
+        setTimeout(function () {
+          buttonEl.textContent = defaultLabel;
+          buttonEl.classList.remove("btn-copied");
+        }, 1600);
+      }
 
+      function copyText(text, buttonEl, defaultLabel) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+          navigator.clipboard.writeText(text)
+            .then(function () { flashButton(buttonEl, "Tersalin!", defaultLabel); })
+            .catch(fallbackCopy);
         } else {
           fallbackCopy();
         }
@@ -488,8 +637,67 @@
           temp.select();
           document.execCommand("copy");
           document.body.removeChild(temp);
-          onSuccess();
+          flashButton(buttonEl, "Tersalin!", defaultLabel);
         }
+      }
+
+      function renderQrToCanvas(canvas, urlText) {
+        if (typeof qrcode === "undefined") {
+          throw new Error("Skrip QR Code belum termuat. Periksa koneksi internet Anda.");
+        }
+
+        var qr = qrcode(0, "M");
+        qr.addData(urlText);
+        qr.make();
+
+        var moduleCount = qr.getModuleCount();
+        var quietZone = 4;
+        var totalModules = moduleCount + quietZone * 2;
+        var size = 600;
+        var cellSize = size / totalModules;
+
+        canvas.width = size;
+        canvas.height = size;
+
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = "#0f172a";
+        for (var row = 0; row < moduleCount; row++) {
+          for (var col = 0; col < moduleCount; col++) {
+            if (qr.isDark(row, col)) {
+              var x1 = Math.floor((col + quietZone) * cellSize);
+              var y1 = Math.floor((row + quietZone) * cellSize);
+              var x2 = Math.floor((col + 1 + quietZone) * cellSize);
+              var y2 = Math.floor((row + 1 + quietZone) * cellSize);
+              ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+            }
+          }
+        }
+      }
+
+      function openQrModal(slug, fullUrl) {
+        activeQrSlug = slug;
+        qrUrlText.textContent = fullUrl;
+        qrError.style.display = "none";
+
+        try {
+          renderQrToCanvas(qrCanvas, fullUrl);
+          downloadQrBtn.disabled = false;
+          copyQrImgBtn.disabled = false;
+        } catch (err) {
+          qrError.textContent = err.message;
+          qrError.style.display = "block";
+          downloadQrBtn.disabled = true;
+          copyQrImgBtn.disabled = true;
+        }
+
+        qrModal.classList.add("open");
+      }
+
+      function closeQrModal() {
+        qrModal.classList.remove("open");
       }
 
       function updateGenerator() {
@@ -615,6 +823,15 @@
           var actions = document.createElement("div");
           actions.className = "link-actions";
 
+          var qrBtn = document.createElement("button");
+          qrBtn.type = "button";
+          qrBtn.className = "btn btn-outline";
+          qrBtn.textContent = "QR Code";
+          qrBtn.addEventListener("click", function () {
+            openQrModal(item.slug, fullShortUrl);
+          });
+          actions.appendChild(qrBtn);
+
           var copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "btn btn-outline";
@@ -665,6 +882,39 @@
 
       searchInput.addEventListener("input", function () {
         renderLinks(searchInput.value);
+      });
+
+      downloadQrBtn.addEventListener("click", function () {
+        var fileName = "qr-" + (activeQrSlug || "link").replace(/[^a-z0-9\-_]/gi, "-") + ".png";
+        var link = document.createElement("a");
+        link.download = fileName;
+        link.href = qrCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      copyQrImgBtn.addEventListener("click", function () {
+        if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+          flashButton(copyQrImgBtn, "Gunakan Unduh PNG", "Salin Gambar");
+          return;
+        }
+        qrCanvas.toBlob(function (blob) {
+          if (!blob) return;
+          navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])
+            .then(function () { flashButton(copyQrImgBtn, "Tersalin!", "Salin Gambar"); })
+            .catch(function () { flashButton(copyQrImgBtn, "Gagal Salin", "Salin Gambar"); });
+        }, "image/png");
+      });
+
+      closeQrBtn.addEventListener("click", closeQrModal);
+      qrModal.addEventListener("click", function (e) {
+        if (e.target === qrModal) closeQrModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && qrModal.classList.contains("open")) {
+          closeQrModal();
+        }
       });
 
       updateGenerator();
